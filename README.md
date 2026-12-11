@@ -21,6 +21,7 @@
 **关于 RSI**
 
 - 记忆是通往 RSI 的钥匙。
+- 生成与验证的不对称，是一切以智能为目标的系统可 scaling 的充要条件：一次写对千行状态机很难，写独立脚本验它守不守不变量却容易得多；新增的算力能不能变成改进，取决于 verifier 能不能跟着生成一起规模化。→ [可规模化的 Verifier 是 RSI 的核心](https://mp.weixin.qq.com/s/Xr9XOivxSeLlcl_PMh_F7g)
 - RSI 的精髓是每次裁决都沉淀，并且只往一个方向走：人的记忆 → 评审意见 → 取舍与案例 → 机器门禁 → 退休。人只在最左端出手一次，之后对所有 agent 生效；写在散文里的规则不算数，只有会被机器执行的规则才通到下一次决策。
 - RSI 不是无人系统：人判断取舍，机器和 agent 准备证据。token 比人的注意力便宜得多，放大倍数来自沉淀，而不是来自人判断得更多——并行度随 token 涨，人的判断次数不能同比涨。
 - 裁判自己会变成被优化的目标。改实现的同时改「证明它正确的东西」必须显式声明；评测先要分得出已知更差的对照，否则是在噪声上优化。门禁只守说得清的不变量，把「更聪明」做成门禁只会诱导刷指标。
@@ -45,6 +46,7 @@
 - [几万字都讲不明白的 Memory 架构与思考](https://mp.weixin.qq.com/s/bl77_Mb85C4AKe8h4__V6Q) —— 记忆 = ledger → views → policy，时间是硬约束。[AntData](https://mp.weixin.qq.com/s/iwhtcselOV6ui8PBbUPvEA)、[OceanBase](https://mp.weixin.qq.com/s/b_0KOiRzzrEb4hul-T7MKQ) 公众号转载。
 - [参数化 Memory 漫谈](https://mp.weixin.qq.com/s/ZTg1bEd2Vx2h7TakM7060w) —— 参数化 vs 非参数化记忆。阿里技术转载。
 - [用 8500 字解析 DeepSeek OCR 与记忆系统](https://mp.weixin.qq.com/s/ki5Tq-kTnzadfTbiqEItOg) —— 光学压缩作为记忆分层。OceanBase 转载。
+- [可规模化的 Verifier 是 RSI 的核心：通过实战讲述如何使用形式化验证与 Critic Model 驾驭 Agent Swarm](https://mp.weixin.qq.com/s/Xr9XOivxSeLlcl_PMh_F7g) —— 生成与验证的不对称是可 scaling 的充要条件；Agent Swarm 的权责分离、形式化验证与评测纪律。
 - Chat2Graph 设计文档：[概览](https://github.com/TuGraph-family/chat2graph/blob/master/doc/zh-cn/principle/overview.md) · [记忆系统（DIKW 分层）](https://github.com/TuGraph-family/chat2graph/blob/master/doc/zh-cn/principle/memory.md) · [推理机](https://github.com/TuGraph-family/chat2graph/blob/master/doc/zh-cn/principle/reasoner.md) · [工作流自动生成](https://github.com/TuGraph-family/chat2graph/blob/master/doc/zh-cn/principle/workflow_generator.md)
 
 ## 背景
