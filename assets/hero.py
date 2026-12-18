@@ -143,8 +143,13 @@ def rgba(c):
 
 # ---------------------------------------------------------------- hero
 
-W, H = 1280, 466
-X0 = 48
+# Two layouts. "wide" puts the ring beside the text; "compact" stacks it under the text,
+# for narrow screens where the wide one shrinks to an unreadable strip.
+LAYOUTS = {
+    "wide": dict(w=1280, h=440, ring=(990, 244), legend_y=418),
+    "compact": dict(w=640, h=812, ring=(320, 626), legend_y=790),
+}
+X0 = 2  # the README's own left edge: the buttons under the hero start there too
 
 
 def left_column(s, t):
@@ -165,13 +170,11 @@ def left_column(s, t):
 
     # subtitle
     s.text(X0, 355, "LLM 记忆系统、RSI（自进化），", "serif_sc", 31, t["text"])
-    s.text(X0, 403, "以及 LLM × 图计算的探索与实现", "serif_sc", 31, t["text"])
-
-    s.add(f'<line x1="{X0}" y1="446" x2="672" y2="446" stroke="{t["rule"]}" stroke-width="1.5"/>')
+    s.text(X0, 403, "以及 LLM × Graph 的探索与实现", "serif_sc", 31, t["text"])
 
 
-def ring(s, t):
-    cx, cy, R, k = 990, 244, 250, 0.40
+def ring(s, t, cx, cy, legend_y):
+    R, k = 250, 0.40
     N = 12
     rng = random.Random(SEED)
     rings = []
@@ -261,18 +264,27 @@ def ring(s, t):
 
     # centre badge
     s.add(f'<ellipse cx="{cx}" cy="{cy}" rx="88" ry="46" fill="{t["cap_fill"]}" fill-opacity="0.85" stroke="{t["muted"]}" stroke-width="1.2" stroke-dasharray="3 4"/>')
-    s.text(cx, cy - 18, "RSI SWARM", "mono", 13, t["text"], tracking=0.06, anchor="middle")
-    s.text(cx, cy + 14, "1,000+", "sans_b", 32, t["ink"], tracking=-0.02, anchor="middle")
-    s.text(cx, cy + 32, "COMMITS IN WEEKS", "mono", 12, t["text"], tracking=0.06, anchor="middle")
+    s.text(cx, cy + 6, "RSI", "sans_b", 34, t["ink"], tracking=0.01, anchor="middle")
+    s.text(cx, cy + 27, "1 RING = 1 LOOP", "mono", 12, t["text"], tracking=0.06, anchor="middle")
+
+    # legend: says what the two colours mean, so the figure reads without the text beside it
+    items = (("GENERATE", t["blue"]), ("VERIFY", t["red"]))
+    size, tr, sw, gap, sep = 15, 0.08, 26, 10, 34
+    widths = [s.measure(lab, "mono_m", size, tr) for lab, _ in items]
+    x = cx - (sum(widths) + len(items) * (sw + gap) + sep * (len(items) - 1)) / 2
+    for (lab, col), w in zip(items, widths):
+        s.add(f'<line x1="{x:.1f}" y1="{legend_y - 5}" x2="{x + sw:.1f}" y2="{legend_y - 5}" stroke="{col}" stroke-width="3" stroke-linecap="round"/>')
+        s.text(x + sw + gap, legend_y, lab, "mono_m", size, t["text"], tracking=tr)
+        x += sw + gap + w + sep
 
 
-def hero(theme):
-    t = THEMES[theme]
-    s = SVG(W, H, "Appointat: Generate ≠ Verify",
+def hero(theme, layout="wide"):
+    t, lay = THEMES[theme], LAYOUTS[layout]
+    s = SVG(lay["w"], lay["h"], "Appointat: Generate ≠ Verify",
             "LLM memory systems, RSI (recursive self-improvement) and LLM x Graph at Ant Group. "
-            "Ring figure: blue crests (generate) vs. red troughs (verify).")
+            "Ring figure: each ring is one RSI loop; blue crests are generation, red troughs are verification.")
     left_column(s, t)
-    ring(s, t)
+    ring(s, t, *lay["ring"], lay["legend_y"])
     return s.render()
 
 
@@ -280,6 +292,7 @@ def hero(theme):
 
 ICON_DOC = "M5 2.5h6.5L15 6v11.5H5z M11.5 2.5V6H15 M7.5 9.5h5 M7.5 12h5 M7.5 14.5h3"
 ICON_CODE = "M7 5.5L2.5 10L7 14.5 M13 5.5L17.5 10L13 14.5"
+ICON_GLOBE = "M10 2.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 0 0 0-15z M2.5 10h15 M10 2.5c-3 2.4-3 12.6 0 15 M10 2.5c3 2.4 3 12.6 0 15"
 
 
 def button(theme, icon, label, sub):
@@ -302,6 +315,8 @@ def button(theme, icon, label, sub):
 OUT.mkdir(parents=True, exist_ok=True)
 for th in THEMES:
     (OUT / f"hero-{th}.svg").write_text(hero(th), encoding="utf-8")
+    (OUT / f"hero-compact-{th}.svg").write_text(hero(th, "compact"), encoding="utf-8")
+    (OUT / f"btn-site-{th}.svg").write_text(button(th, ICON_GLOBE, "Site", "appointat.github.io"), encoding="utf-8")
     (OUT / f"btn-essays-{th}.svg").write_text(button(th, ICON_DOC, "Essays", "公众号"), encoding="utf-8")
     (OUT / f"btn-code-{th}.svg").write_text(button(th, ICON_CODE, "Code", "Chat2Graph"), encoding="utf-8")
 print("ok", sorted(p.name for p in OUT.iterdir()))
