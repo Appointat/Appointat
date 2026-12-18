@@ -42,7 +42,7 @@
 | [**Apache GeaFlow (incubating)**](https://github.com/apache/geaflow)<br><sub>流式图计算引擎</sub> | 贡献者——[CASTS](https://github.com/apache/geaflow/pull/737)，一个在大规模图遍历上跑的 LLM 推理算子 |
 | [**Magpie**](https://github.com/yetone/magpie)<br><sub>多模型智能体网关</sub> | 贡献者——[修复Codex代理bug](https://github.com/yetone/magpie/commit/abdc4b113dc8bf2e1e9951d5b1ee0a4bfee784e9)，（[#1700](https://github.com/yetone/magpie/issues/1700)），随 v0.1.1220 发布 |
 | [**DB-GPT**](https://github.com/eosphoros-ai/DB-GPT)<br><sub>Agentic AI 数据助手</sub> | GraphRAG 模块维护者，2024 |
-| [**CAMEL-AI**](https://github.com/camel-ai/camel)<br><sub>Multi-Agent框架</sub> | 核心维护者，2023–2024；主导 [Mixture-of-Agents 设计](https://github.com/camel-ai/multi-agent-streamlit-ui/blob/feature/multi-agent/design_docs/concept_of_multi_agent_system.md) |
+| [**CAMEL-AI**](https://github.com/camel-ai/camel)<br><sub>Multi-Agent框架</sub> | 核心维护者，2023–2024；主导 [Mixture-of-Agents 设计](https://github.com/camel-ai/multi-agent-streamlit-ui/blob/feature/multi-agent/design_docs/concept_of_multi_agent_system.md)；论文 [CAMEL Framework](https://arxiv.org/abs/2612.18082) 作者之一（arXiv，2026-12） |
 | [**CAMEL-Scale**](https://github.com/camel-ai/camel-scale)<br><sub>自动伸缩Agent框架</sub> | 支持在短期内快速 scaling agents 数量，可自动伸缩 |
 | [**LeAgent**](https://github.com/Appointat/LeAgent) | 作者——2023 年的早期 RAG 聊天机器人，回答里带出处。该项目出现在 RAG 概念火起来之前 |
 
