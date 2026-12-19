@@ -292,6 +292,7 @@ def hero(theme, layout="wide"):
 
 ICON_DOC = "M5 2.5h6.5L15 6v11.5H5z M11.5 2.5V6H15 M7.5 9.5h5 M7.5 12h5 M7.5 14.5h3"
 ICON_CODE = "M7 5.5L2.5 10L7 14.5 M13 5.5L17.5 10L13 14.5"
+ICON_BOOK = "M10 5.6C8 4.1 5 3.9 2.5 4.6v10.6c2.5-.7 5.5-.5 7.5 1c2-1.5 5-1.7 7.5-1V4.6C15 3.9 12 4.1 10 5.6z M10 5.6v10.6"
 ICON_GLOBE = "M10 2.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 0 0 0-15z M2.5 10h15 M10 2.5c-3 2.4-3 12.6 0 15 M10 2.5c3 2.4 3 12.6 0 15"
 
 
@@ -316,7 +317,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 for th in THEMES:
     (OUT / f"hero-{th}.svg").write_text(hero(th), encoding="utf-8")
     (OUT / f"hero-compact-{th}.svg").write_text(hero(th, "compact"), encoding="utf-8")
-    (OUT / f"btn-site-{th}.svg").write_text(button(th, ICON_GLOBE, "Site", "appointat.github.io"), encoding="utf-8")
+    (OUT / f"btn-site-{th}.svg").write_text(button(th, ICON_GLOBE, "Site", "github.io"), encoding="utf-8")
     (OUT / f"btn-essays-{th}.svg").write_text(button(th, ICON_DOC, "Essays", "公众号"), encoding="utf-8")
-    (OUT / f"btn-code-{th}.svg").write_text(button(th, ICON_CODE, "Code", "Chat2Graph"), encoding="utf-8")
+    (OUT / f"btn-code-{th}.svg").write_text(button(th, ICON_CODE, "Code", "Camel.AI"), encoding="utf-8")
+    (OUT / f"btn-paper-{th}.svg").write_text(button(th, ICON_BOOK, "Paper", "CAMEL"), encoding="utf-8")
 print("ok", sorted(p.name for p in OUT.iterdir()))
